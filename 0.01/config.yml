@@ -1,0 +1,58 @@
+backend:
+  name: github
+  repo: mustafaeftikhari/ErfanTech
+  branch: main
+  base_url: https://netlify.com
+
+media_folder: "assets"
+public_folder: "assets"
+
+collections:
+  - name: "store"
+    label: "مدیریت فروشگاه"
+    files:
+      - label: "محصولات و دسته‌بندی‌ها"
+        name: "catalog"
+        file: "data/products.json"
+        fields:
+          - label: "دسته‌بندی‌ها"
+            name: "categories"
+            widget: "list"
+            fields:
+              - { label: "کد دسته (انگلیسی مثل mobile)", name: "id", widget: "string" }
+              - label: "نام دسته"
+                name: "name"
+                widget: "object"
+                fields:
+                  - { label: "انگلیسی", name: "en", widget: "string" }
+                  - { label: "دری", name: "fa", widget: "string" }
+              - { label: "آیکون (ایموجی مثل 📱)", name: "icon", widget: "string" }
+          - label: "محصولات"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "کد محصول (انگلیسی بدون فاصله)", name: "id", widget: "string" }
+              - label: "نام محصول"
+                name: "name"
+                widget: "object"
+                fields:
+                  - { label: "انگلیسی", name: "en", widget: "string" }
+                  - { label: "دری", name: "fa", widget: "string" }
+              - { label: "کد دسته‌بندی (باید با کد بالا یکی باشد)", name: "category", widget: "string" }
+              - label: "نام نمایشی دسته"
+                name: "categoryName"
+                widget: "object"
+                fields:
+                  - { label: "انگلیسی", name: "en", widget: "string" }
+                  - { label: "دری", name: "fa", widget: "string" }
+              - { label: "قیمت (افغانی)", name: "price", widget: "number" }
+              - { label: "تعداد موجودی", name: "stock", widget: "number", default: 10 }
+              - { label: "امتیاز (۱ تا ۵)", name: "rating", widget: "number", default: 5 }
+              - { label: "تعداد نظرات", name: "reviews", widget: "number", default: 1 }
+              - { label: "عکس محصول", name: "image", widget: "image" }
+              - label: "توضیحات"
+                name: "description"
+                widget: "object"
+                fields:
+                  - { label: "انگلیسی", name: "en", widget: "text" }
+                  - { label: "دری", name: "fa", widget: "text" }
